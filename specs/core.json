@@ -244,6 +244,532 @@
       }
     },
     "schemas": {
+      "BillingAmounts": {
+        "properties": {
+          "by_class": {
+            "properties": {
+              "hourly": {
+                "type": "number"
+              },
+              "one_off": {
+                "type": "number"
+              },
+              "traffic": {
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "credits": {
+            "as a positive amount.": null,
+            "description": "Credits and reversals",
+            "type": "number"
+          },
+          "total": {
+            "description": "Net amount (charges minus credits).",
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "BillingCharge": {
+        "properties": {
+          "charge_type": {
+            "example": "hourly_usage",
+            "type": "string"
+          },
+          "class": {
+            "enum": [
+              "hourly",
+              "one_off",
+              "traffic"
+            ],
+            "type": "string"
+          },
+          "first_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "label": {
+            "description": "The charge in the customer's words (Persian).",
+            "example": "مصرف ساعتی",
+            "type": "string"
+          },
+          "last_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "total": {
+            "type": "number"
+          },
+          "unit": {
+            "enum": [
+              "hours",
+              "GB",
+              "times"
+            ],
+            "type": "string"
+          },
+          "unit_cost": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "BillingInvoice": {
+        "properties": {
+          "currency": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "id": {
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          },
+          "groups": {
+            "items": {
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "kind_label": {
+                  "type": "string"
+                },
+                "lines": {
+                  "items": {
+                    "properties": {
+                      "charge_label": {
+                        "type": "string"
+                      },
+                      "charge_type": {
+                        "type": "string"
+                      },
+                      "class": {
+                        "enum": [
+                          "hourly",
+                          "one_off",
+                          "traffic"
+                        ],
+                        "type": "string"
+                      },
+                      "datacenter_name": {
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "first_at": {
+                        "format": "date-time",
+                        "type": "string"
+                      },
+                      "is_deleted": {
+                        "type": "boolean"
+                      },
+                      "last_at": {
+                        "format": "date-time",
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "plan_name": {
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "quantity": {
+                        "type": "number"
+                      },
+                      "resource_id": {
+                        "nullable": true,
+                        "type": "integer"
+                      },
+                      "service_id": {
+                        "nullable": true,
+                        "type": "integer"
+                      },
+                      "total": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      },
+                      "unit_cost": {
+                        "type": "number"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "total": {
+                  "type": "number"
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "issued_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "lines_total": {
+            "type": "number"
+          },
+          "matches_invoice_total": {
+            "type": "boolean"
+          },
+          "number": {
+            "type": "string"
+          },
+          "payment_status": {
+            "type": "string"
+          },
+          "period": {
+            "properties": {
+              "end": {
+                "format": "date-time",
+                "type": "string"
+              },
+              "start": {
+                "format": "date-time",
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "status": {
+            "type": "string"
+          },
+          "total": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "BillingTransaction": {
+        "properties": {
+          "amount": {
+            "type": "number"
+          },
+          "balance_after": {
+            "nullable": true,
+            "type": "number"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "currency": {
+            "example": "IRR",
+            "type": "string"
+          },
+          "detail": {
+            "nullable": true,
+            "type": "string"
+          },
+          "gateway": {
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "invoice_number": {
+            "nullable": true,
+            "type": "string"
+          },
+          "mode": {
+            "enum": [
+              "deposit",
+              "withdraw"
+            ],
+            "type": "string"
+          },
+          "moves_money": {
+            "type": "boolean"
+          },
+          "purpose": {
+            "enum": [
+              "invoice_payment",
+              "invoice_correction",
+              "manual",
+              "gateway",
+              "other"
+            ],
+            "type": "string"
+          },
+          "reason": {
+            "example": "top_up",
+            "nullable": true,
+            "type": "string"
+          },
+          "reference": {
+            "nullable": true,
+            "type": "string"
+          },
+          "title": {
+            "description": "What the money moved for (Persian).",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "BillingUsage": {
+        "properties": {
+          "currency": {
+            "properties": {
+              "code": {
+                "example": "IRR",
+                "type": "string"
+              },
+              "id": {
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          },
+          "group_by": {
+            "enum": [
+              "service",
+              "product",
+              "day"
+            ],
+            "type": "string"
+          },
+          "groups": {
+            "description": "group_by=service: one per service (or resource, or account-level charges) with name, kind, kind_label, status, is_deleted, plan_name, datacenter_name, hours, traffic_gb and charges[]; product: one per kind with item_count and top_items[]; day: one per Tehran date.",
+            "items": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/BillingAmounts"
+                },
+                {
+                  "properties": {
+                    "charges": {
+                      "items": {
+                        "$ref": "#/components/schemas/BillingCharge"
+                      },
+                      "type": "array"
+                    },
+                    "datacenter_name": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "date": {
+                      "format": "date",
+                      "type": "string"
+                    },
+                    "hours": {
+                      "type": "integer"
+                    },
+                    "is_deleted": {
+                      "type": "boolean"
+                    },
+                    "item_count": {
+                      "type": "integer"
+                    },
+                    "kind": {
+                      "example": "vps_server",
+                      "type": "string"
+                    },
+                    "kind_label": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "plan_name": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "resource_id": {
+                      "nullable": true,
+                      "type": "integer"
+                    },
+                    "service_id": {
+                      "nullable": true,
+                      "type": "integer"
+                    },
+                    "status": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "subject_type": {
+                      "enum": [
+                        "service",
+                        "resource",
+                        "account"
+                      ],
+                      "type": "string"
+                    },
+                    "top_items": {
+                      "items": {
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "traffic_gb": {
+                      "nullable": true,
+                      "type": "number"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "groups_total": {
+            "type": "integer"
+          },
+          "period": {
+            "properties": {
+              "days": {
+                "type": "number"
+              },
+              "from": {
+                "format": "date-time",
+                "type": "string"
+              },
+              "timezone": {
+                "example": "Asia/Tehran",
+                "type": "string"
+              },
+              "to": {
+                "format": "date-time",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "runway": {
+            "properties": {
+              "balance": {
+                "type": "number"
+              },
+              "daily_burn": {
+                "description": "Metered spend of the last 24 hours.",
+                "type": "number"
+              },
+              "days_left": {
+                "nullable": true,
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "service_id": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "totals": {
+            "properties": {
+              "average_per_day": {
+                "type": "number"
+              },
+              "by_class": {
+                "properties": {
+                  "hourly": {
+                    "type": "number"
+                  },
+                  "one_off": {
+                    "type": "number"
+                  },
+                  "traffic": {
+                    "type": "number"
+                  }
+                },
+                "type": "object"
+              },
+              "charges": {
+                "type": "number"
+              },
+              "credits": {
+                "type": "number"
+              },
+              "net": {
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "truncated": {
+            "type": "boolean"
+          },
+          "wallet": {
+            "description": "Only without service_id, except balance.",
+            "properties": {
+              "balance": {
+                "type": "number"
+              },
+              "credits": {
+                "properties": {
+                  "amount": {
+                    "type": "number"
+                  },
+                  "count": {
+                    "type": "integer"
+                  }
+                },
+                "type": "object"
+              },
+              "invoice_payments": {
+                "properties": {
+                  "count": {
+                    "type": "integer"
+                  }
+                },
+                "type": "object"
+              },
+              "other_debits": {
+                "properties": {
+                  "amount": {
+                    "type": "number"
+                  },
+                  "count": {
+                    "type": "integer"
+                  }
+                },
+                "type": "object"
+              },
+              "refunds_to_bank": {
+                "properties": {
+                  "amount": {
+                    "type": "number"
+                  },
+                  "count": {
+                    "type": "integer"
+                  }
+                },
+                "type": "object"
+              },
+              "top_ups": {
+                "properties": {
+                  "amount": {
+                    "type": "number"
+                  },
+                  "count": {
+                    "type": "integer"
+                  }
+                },
+                "type": "object"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
       "CreateServerRequest": {
         "properties": {
           "auth_type": {
@@ -1436,6 +1962,278 @@
           }
         },
         "summary": "Wallet transactions",
+        "tags": [
+          "Billing"
+        ]
+      }
+    },
+    "/billing/invoices/{number}": {
+      "get": {
+        "description": "Needs scope `invoices:read`. Every line of the invoice grouped by kind (VPS, cloud server, IP, traffic, hosting, ...), each with the service or resource it was for, what the charge was, its quantity (hours, GB or times), unit price and total. `matches_invoice_total` compares the lines with the invoice total.",
+        "operationId": "getBillingInvoice",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "number",
+            "required": true,
+            "schema": {
+              "pattern": "^[A-Za-z0-9-]{1,50}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/BillingInvoice"
+                    },
+                    "success": {
+                      "example": true,
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The invoice with its lines"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "summary": "An invoice's lines, each tied to its service",
+        "tags": [
+          "Billing"
+        ]
+      }
+    },
+    "/billing/transactions": {
+      "get": {
+        "description": "Needs scope `balance:read`. Successful wallet transactions between `from` and `to` (the last 30 days when omitted), newest first. `title` says what the money moved for, `reason` is its finance reason (`top_up`, `bank_refund`, `manual_credit`, `manual_debit`, `other_credit`, `other_debit`, ...) and is null for a row that moved no money, such as a month-end invoice payment (`invoice_number` names the invoice; GET /billing/invoices/{number} explains it).",
+        "operationId": "listBillingTransactions",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "from",
+            "schema": {
+              "example": "2026-11-01",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "schema": {
+              "example": "2026-11-30",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "type",
+            "schema": {
+              "enum": [
+                "deposit",
+                "withdraw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "currency",
+            "schema": {
+              "example": "IRR",
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Page"
+          },
+          {
+            "in": "query",
+            "name": "per_page",
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "items": {
+                          "items": {
+                            "$ref": "#/components/schemas/BillingTransaction"
+                          },
+                          "type": "array"
+                        },
+                        "pagination": {
+                          "type": "object"
+                        },
+                        "period": {
+                          "properties": {
+                            "from": {
+                              "format": "date-time",
+                              "type": "string"
+                            },
+                            "to": {
+                              "format": "date-time",
+                              "type": "string"
+                            }
+                          },
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "success": {
+                      "example": true,
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "A page of transactions"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/Unprocessable"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          }
+        },
+        "summary": "Wallet transactions of a period, with what each was for",
+        "tags": [
+          "Billing"
+        ]
+      }
+    },
+    "/billing/usage": {
+      "get": {
+        "description": "Needs scope `invoices:read`. What the account spent between `from` and `to` (at most 366 days; the last 30 days when omitted), per service, per product or per day: each service with its name, kind, status, plan and datacenter, split into hourly usage, one-off charges (orders, renewals, the prepaid minimum, IP changes) and traffic overage, with every kind of charge and its arithmetic. Credits and reversals are reported apart. `wallet` sums the period's top-ups, credits, refunds to the bank and other debits; a month-end invoice payment records usage already deducted hour by hour, so it is counted but never added. `runway` is the balance, the last 24 hours of metered spend and the days the balance lasts at that rate. Amounts are in the currency's own unit (rial for IRR; 1 Toman = 10 rial).",
+        "operationId": "getBillingUsage",
+        "parameters": [
+          {
+            "description": "Start: a date (a whole Tehran calendar day) or an ISO 8601 instant.",
+            "in": "query",
+            "name": "from",
+            "schema": {
+              "example": "2026-11-01",
+              "type": "string"
+            }
+          },
+          {
+            "description": "End, inclusive: a date or an ISO 8601 instant. Default: now.",
+            "in": "query",
+            "name": "to",
+            "schema": {
+              "example": "2026-11-30",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "group_by",
+            "schema": {
+              "default": "service",
+              "enum": [
+                "service",
+                "product",
+                "day"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only this service's charges.",
+            "in": "query",
+            "name": "service_id",
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Currency code.",
+            "in": "query",
+            "name": "currency",
+            "schema": {
+              "default": "IRR",
+              "example": "IRR",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/BillingUsage"
+                    },
+                    "success": {
+                      "example": true,
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The period's spend"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/Unprocessable"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "summary": "Spend per service over a period",
         "tags": [
           "Billing"
         ]
