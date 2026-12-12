@@ -1275,6 +1275,13 @@ func (s *CloudService) GetServerStorage(ctx context.Context, id int64, opts ...R
 	return s.do(ctx, "GET", "/cloud/v1/servers/"+pathSegment(id)+"/storage", nil, nil, false, opts)
 }
 
+// GetServerTraffic calls GET /servers/{id}/traffic.
+//
+// Get a server's traffic this period
+func (s *CloudService) GetServerTraffic(ctx context.Context, id int64, opts ...RequestOption) (*Response, error) {
+	return s.do(ctx, "GET", "/cloud/v1/servers/"+pathSegment(id)+"/traffic", nil, nil, false, opts)
+}
+
 // CloudListSnapshotsParams holds the query parameters of CloudService.ListSnapshots.
 type CloudListSnapshotsParams struct {
 	// Comma-separated terms that must all hold: `key=value`, `key!=value`, `key` (has the label) or `!key` (has not). A malformed selector is 422 `invalid_label_selector`.

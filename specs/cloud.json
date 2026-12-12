@@ -71,7 +71,7 @@
             }
           }
         },
-        "description": "The resource's state does not allow this now. Codes: `already_assigned`, `already_attached`, `already_exists`, `applied_by_selector`, `backup_already_enabled`, `backup_in_progress`, `backup_not_enabled`, `backup_too_soon`, `conflict`, `elastic_ip_busy`, `firewall_protected`, `floating_ip_busy`, `image_not_ready`, `ip_change_fee_not_confirmed`, `ip_change_in_progress`, `ip_in_use`, `last_subnet`, `lb_busy`, `lb_not_ready`, `metrics_unavailable`, `name_taken`, `nat_gateway_busy`, `nat_gateway_required`, `network_attached`, `network_detached`, `network_in_use`, `network_not_ready`, `network_required`, `not_applied`, `not_assigned`, `not_attached`, `not_ready`, `placement_group_busy`, `placement_group_in_use`, `plan_sold_out`, `primary_network`, `protected`, `rebuild_protected`, `rescue_disabled`, `rescue_enabled`, `resource_in_use`, `server_busy`, `server_in_rescue`, `server_must_be_off`, `server_not_billed_yet`, `server_not_ready`, `server_not_running`, `snapshots_in_progress`, `subnet_exists`, `subnet_in_use`, `subnet_not_ready`, `target_exists`, `type_too_small`, `volume_attached`, `volume_busy`, `volume_detached`, `volume_not_ready`, `volume_protected`."
+        "description": "The resource's state does not allow this now. Codes: `already_assigned`, `already_attached`, `already_exists`, `applied_by_selector`, `backup_already_enabled`, `backup_in_progress`, `backup_not_enabled`, `backup_too_soon`, `conflict`, `elastic_ip_busy`, `firewall_protected`, `floating_ip_busy`, `image_not_ready`, `ip_change_fee_not_confirmed`, `ip_change_in_progress`, `ip_in_use`, `last_subnet`, `lb_busy`, `lb_not_ready`, `metrics_unavailable`, `name_taken`, `nat_gateway_busy`, `nat_gateway_required`, `network_attached`, `network_detached`, `network_in_use`, `network_not_ready`, `network_required`, `not_applied`, `not_assigned`, `not_attached`, `not_ready`, `password_reset_unsupported`, `placement_group_busy`, `placement_group_in_use`, `plan_sold_out`, `primary_network`, `protected`, `rebuild_protected`, `rescue_disabled`, `rescue_enabled`, `resource_in_use`, `server_busy`, `server_in_rescue`, `server_must_be_off`, `server_not_billed_yet`, `server_not_ready`, `server_not_running`, `snapshots_in_progress`, `subnet_exists`, `subnet_in_use`, `subnet_not_ready`, `target_exists`, `type_too_small`, `volume_attached`, `volume_busy`, `volume_detached`, `volume_not_ready`, `volume_protected`."
       },
       "Forbidden": {
         "content": {
@@ -131,7 +131,7 @@
             }
           }
         },
-        "description": "The datacenter or a dependency is briefly out of reach; try again after `Retry-After`. Codes: `datacenter_unavailable`, `projects_unavailable`, `rdns_temporarily_unavailable`, `ssh_keys_unavailable`, `unavailable`.",
+        "description": "The datacenter or a dependency is briefly out of reach; try again after `Retry-After`. Codes: `datacenter_unavailable`, `projects_unavailable`, `rdns_temporarily_unavailable`, `ssh_keys_unavailable`, `storage_tiers_unavailable`, `unavailable`.",
         "headers": {
           "Retry-After": {
             "description": "Seconds to wait before trying again.",
@@ -162,7 +162,7 @@
             }
           }
         },
-        "description": "The request is well-formed but refused. Codes: `datacenter_closed`, `datacenter_mismatch`, `datacenter_not_found`, `delete_note_required`, `delete_note_too_long`, `disk_cannot_shrink`, `dns_ptr_rejected`, `feature_unavailable`, `firewall_not_found`, `image_needs_more_ram`, `image_not_found`, `image_required`, `image_too_large`, `invalid_algorithm`, `invalid_count`, `invalid_cursor`, `invalid_delete_reason`, `invalid_description`, `invalid_dns_ptr`, `invalid_filesystem`, `invalid_filter`, `invalid_input`, `invalid_ip`, `invalid_ip_range`, `invalid_kind`, `invalid_label`, `invalid_label_selector`, `invalid_labels`, `invalid_metrics`, `invalid_name`, `invalid_operation`, `invalid_page`, `invalid_project`, `invalid_request`, `invalid_route`, `invalid_rule`, `invalid_size`, `invalid_ssh_key`, `invalid_state`, `invalid_subnet`, `invalid_target`, `invalid_target_ip`, `invalid_type`, `invalid_user_data`, `invalid_window`, `ip_change_limit_reached`, `ip_change_unavailable`, `ip_outside_network`, `ip_reserved`, `ipv6_unavailable`, `lb_type_not_found`, `network_listed_twice`, `network_not_found`, `network_required`, `no_public_ipv4`, `not_private_range`, `order_unavailable`, `placement_group_datacenter`, `placement_group_full`, `placement_group_not_found`, `plan_not_found`, `plan_unavailable`, `private_ip_required`, `project_not_found`, `quota_exceeded`, `same_algorithm`, `same_plan`, `same_type`, `server_has_public_ip`, `server_not_found`, `server_not_in_network`, `server_private_only`, `server_required`, `sku_unavailable`, `ssh_key_not_found`, `subnet_not_found`, `subnet_outside_range`, `subnet_overlaps`, `too_many_labels`, `too_many_networks`, `too_many_routes`, `too_many_rules`, `too_many_selectors`, `too_many_services`, `too_many_ssh_keys`, `too_many_subnets`, `too_many_targets`, `too_many_volumes`, `user_data_too_large`, `volume_cannot_shrink`, `volume_not_found`, `volumes_need_one_server`."
+        "description": "The request is well-formed but refused. Codes: `datacenter_closed`, `datacenter_mismatch`, `datacenter_not_found`, `delete_note_required`, `delete_note_too_long`, `disk_cannot_shrink`, `dns_ptr_rejected`, `feature_unavailable`, `firewall_not_found`, `image_needs_more_ram`, `image_not_found`, `image_required`, `image_too_large`, `invalid_algorithm`, `invalid_count`, `invalid_cursor`, `invalid_delete_reason`, `invalid_description`, `invalid_dns_ptr`, `invalid_filesystem`, `invalid_filter`, `invalid_input`, `invalid_ip`, `invalid_ip_range`, `invalid_kind`, `invalid_label`, `invalid_label_selector`, `invalid_labels`, `invalid_metrics`, `invalid_name`, `invalid_operation`, `invalid_page`, `invalid_project`, `invalid_request`, `invalid_route`, `invalid_rule`, `invalid_size`, `invalid_ssh_key`, `invalid_state`, `invalid_storage_tier`, `invalid_subnet`, `invalid_target`, `invalid_target_ip`, `invalid_type`, `invalid_user_data`, `invalid_window`, `ip_change_limit_reached`, `ip_change_unavailable`, `ip_outside_network`, `ip_reserved`, `ipv6_unavailable`, `lb_type_not_found`, `network_listed_twice`, `network_not_found`, `network_required`, `no_public_ipv4`, `not_private_range`, `order_unavailable`, `placement_group_datacenter`, `placement_group_full`, `placement_group_not_found`, `plan_not_found`, `plan_unavailable`, `private_ip_required`, `project_not_found`, `quota_exceeded`, `rdns_range_unavailable`, `same_algorithm`, `same_plan`, `same_storage_tier`, `same_type`, `server_has_public_ip`, `server_not_found`, `server_not_in_network`, `server_private_only`, `server_required`, `sku_unavailable`, `ssh_key_not_found`, `storage_risk_not_accepted`, `subnet_not_found`, `subnet_outside_range`, `subnet_overlaps`, `too_many_labels`, `too_many_networks`, `too_many_routes`, `too_many_rules`, `too_many_selectors`, `too_many_services`, `too_many_ssh_keys`, `too_many_subnets`, `too_many_targets`, `too_many_volumes`, `user_data_too_large`, `volume_cannot_shrink`, `volume_not_found`, `volumes_need_one_server`."
       }
     },
     "schemas": {
@@ -758,6 +758,13 @@
               "closed"
             ],
             "type": "string"
+          },
+          "storage_tiers": {
+            "description": "Disk tiers an order here chooses from, in display order; absent for a datacenter with a single disk tier.",
+            "items": {
+              "$ref": "#/components/schemas/StorageTier"
+            },
+            "type": "array"
           }
         },
         "required": [
@@ -957,6 +964,7 @@
             "not_assigned",
             "not_attached",
             "not_ready",
+            "password_reset_unsupported",
             "placement_group_busy",
             "placement_group_in_use",
             "plan_sold_out",
@@ -1024,6 +1032,7 @@
             "invalid_size",
             "invalid_ssh_key",
             "invalid_state",
+            "invalid_storage_tier",
             "invalid_subnet",
             "invalid_target",
             "invalid_target_ip",
@@ -1050,8 +1059,10 @@
             "private_ip_required",
             "project_not_found",
             "quota_exceeded",
+            "rdns_range_unavailable",
             "same_algorithm",
             "same_plan",
+            "same_storage_tier",
             "same_type",
             "server_has_public_ip",
             "server_not_found",
@@ -1060,6 +1071,7 @@
             "server_required",
             "sku_unavailable",
             "ssh_key_not_found",
+            "storage_risk_not_accepted",
             "subnet_not_found",
             "subnet_outside_range",
             "subnet_overlaps",
@@ -1092,6 +1104,7 @@
             "projects_unavailable",
             "rdns_temporarily_unavailable",
             "ssh_keys_unavailable",
+            "storage_tiers_unavailable",
             "unavailable"
           ]
         }
@@ -2739,6 +2752,14 @@
           "sort_order": {
             "type": "integer"
           },
+          "tier_prices": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/TierPrice"
+            },
+            "description": "The plan's price on each storage tier, by tier code; absent where the datacenter has a single disk tier.",
+            "properties": {},
+            "type": "object"
+          },
           "traffic_gb": {
             "description": "Included traffic in GB; null means unmetered.",
             "type": [
@@ -2807,6 +2828,14 @@
               "volume_gb"
             ],
             "type": "string"
+          },
+          "tier_prices": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/TierPrice"
+            },
+            "description": "`volume_gb`: the per-GB price on each storage tier, by tier code.",
+            "properties": {},
+            "type": "object"
           },
           "unit": {
             "description": "`hour`: per unit per hour; `gb_hour`: per GB per hour; `percent`: a share of the server's price (backups).",
@@ -3300,6 +3329,10 @@
           "status": {
             "description": "`initializing`, `starting`, `running`, `stopping`, `off`, `rebooting`, `rebuilding`, `migrating`, `deleting` or `unknown`.",
             "type": "string"
+          },
+          "storage_tier": {
+            "description": "Storage tier (copies of the data) of its disk, a code of the datacenter's `storage_tiers`; empty in a datacenter with a single disk tier.",
+            "type": "string"
           }
         },
         "required": [
@@ -3318,7 +3351,8 @@
           "labels",
           "created_at",
           "protection_rebuild",
-          "project_id"
+          "project_id",
+          "storage_tier"
         ],
         "type": "object"
       },
@@ -3364,6 +3398,10 @@
       },
       "ServerCreateRequest": {
         "properties": {
+          "accept_storage_risk": {
+            "description": "Accept the risk of a tier with `risk_ack_required` (one copy of the data).",
+            "type": "boolean"
+          },
           "backups": {
             "description": "Enable daily backups.",
             "type": "boolean"
@@ -3439,6 +3477,10 @@
           "start_after_create": {
             "description": "Default true.",
             "type": "boolean"
+          },
+          "storage_tier": {
+            "description": "Disk tier, a code of the datacenter's `storage_tiers`; the default tier when absent. A datacenter with a single disk tier refuses one (422 `invalid_storage_tier`).",
+            "type": "string"
           },
           "user_data": {
             "description": "cloud-init user data, at most 32 KiB.",
@@ -3819,9 +3861,26 @@
             },
             "title": "change_ipv4",
             "type": "object"
+          },
+          {
+            "properties": {
+              "accept_storage_risk": {
+                "description": "Accept the risk of a tier with `risk_ack_required` (one copy of the data).",
+                "type": "boolean"
+              },
+              "storage_tier": {
+                "description": "The tier to move the disk to.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "storage_tier"
+            ],
+            "title": "change_storage_tier",
+            "type": "object"
           }
         ],
-        "description": "The body depends on `op`: `rebuild` takes `image`, `change_plan` takes `plan_id`, `change_ipv4` optionally takes `confirm_paid`; the others take no body."
+        "description": "The body depends on `op`: `rebuild` takes `image`, `change_plan` takes `plan_id`, `change_ipv4` optionally takes `confirm_paid`, `change_storage_tier` takes `storage_tier` (and `accept_storage_risk`); the others take no body."
       },
       "ServerOperationResponse": {
         "properties": {
@@ -3976,6 +4035,58 @@
         ],
         "type": "object"
       },
+      "ServerTraffic": {
+        "properties": {
+          "download_gb": {
+            "description": "Downloaded (received by the server) this period so far, GB with 3 decimals. Updated about every 15 minutes.",
+            "type": "number"
+          },
+          "metered": {
+            "description": "What counts against the quota.",
+            "enum": [
+              "download"
+            ],
+            "type": "string"
+          },
+          "overage_gb": {
+            "description": "Download above the quota so far, GB with 3 decimals; billed per GB at the datacenter's price.",
+            "type": "number"
+          },
+          "period_end": {
+            "description": "End of the period (exclusive).",
+            "format": "date-time",
+            "type": "string"
+          },
+          "period_key": {
+            "description": "The traffic period: a calendar month of the install's calendar, e.g. `1405-09` (Jalali).",
+            "type": "string"
+          },
+          "period_start": {
+            "description": "Start of the period (inclusive).",
+            "format": "date-time",
+            "type": "string"
+          },
+          "quota_gb": {
+            "description": "Download included in the period, in GB (2^30 bytes): the plan's, whole, whatever day the server was created.",
+            "type": "integer"
+          },
+          "upload_gb": {
+            "description": "Uploaded (sent by the server) this period so far, GB with 3 decimals; free.",
+            "type": "number"
+          }
+        },
+        "required": [
+          "period_key",
+          "period_start",
+          "period_end",
+          "quota_gb",
+          "download_gb",
+          "upload_gb",
+          "overage_gb",
+          "metered"
+        ],
+        "type": "object"
+      },
       "ServerUpdateRequest": {
         "description": "Every field is optional: what is sent is changed, the rest stays.",
         "properties": {
@@ -4117,6 +4228,61 @@
         ],
         "type": "object"
       },
+      "StorageTier": {
+        "description": "A way a datacenter keeps disks: how many copies of the data (arianet-infra-tasks#1642).",
+        "properties": {
+          "code": {
+            "description": "What `storage_tier` takes.",
+            "examples": [
+              "ssd",
+              "ssd-r2",
+              "ssd-r1"
+            ],
+            "type": "string"
+          },
+          "description_fa": {
+            "description": "The trade-off, in Persian.",
+            "type": "string"
+          },
+          "discount_percent": {
+            "description": "Discount on the plan and volume price; every price is in `tier_prices`.",
+            "type": "number"
+          },
+          "is_default": {
+            "description": "Taken when an order names no tier.",
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "name_fa": {
+            "type": "string"
+          },
+          "recommended": {
+            "type": "boolean"
+          },
+          "replicas": {
+            "description": "Copies of the data kept.",
+            "type": "integer"
+          },
+          "risk_ack_required": {
+            "description": "Ordering or moving to it needs `accept_storage_risk: true`, else 422 `storage_risk_not_accepted`.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "replicas",
+          "discount_percent",
+          "is_default",
+          "recommended",
+          "risk_ack_required",
+          "name",
+          "name_fa",
+          "description_fa"
+        ],
+        "type": "object"
+      },
       "Subnet": {
         "properties": {
           "created_at": {
@@ -4148,6 +4314,36 @@
           "status",
           "gateway",
           "created_at"
+        ],
+        "type": "object"
+      },
+      "TierGBPrice": {
+        "properties": {
+          "gb_hourly_price": {
+            "type": "number"
+          },
+          "gb_monthly_price": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "gb_hourly_price",
+          "gb_monthly_price"
+        ],
+        "type": "object"
+      },
+      "TierPrice": {
+        "properties": {
+          "hourly_price": {
+            "type": "number"
+          },
+          "monthly_price": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "hourly_price",
+          "monthly_price"
         ],
         "type": "object"
       },
@@ -4224,6 +4420,10 @@
           "status": {
             "description": "e.g. `creating`, `available`, `attached`, `resizing`, `deleting`.",
             "type": "string"
+          },
+          "storage_tier": {
+            "description": "Storage tier (copies of the data) of its disk, a code of the datacenter's `storage_tiers`; empty in a datacenter with a single disk tier.",
+            "type": "string"
           }
         },
         "required": [
@@ -4239,7 +4439,8 @@
           "protection_delete",
           "labels",
           "filesystem",
-          "project_id"
+          "project_id",
+          "storage_tier"
         ],
         "type": "object"
       },
@@ -4278,6 +4479,14 @@
           },
           "is_active": {
             "type": "boolean"
+          },
+          "tier_prices": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/TierGBPrice"
+            },
+            "description": "The per-GB price on each storage tier, by tier code; absent where the datacenter has a single disk tier.",
+            "properties": {},
+            "type": "object"
           }
         },
         "required": [
@@ -9544,14 +9753,15 @@
               "enable_rescue",
               "disable_rescue",
               "reset_password",
-              "change_ipv4"
+              "change_ipv4",
+              "change_storage_tier"
             ],
             "type": "string"
           }
         }
       ],
       "post": {
-        "description": "Power (`poweron`, `poweroff` hard, `shutdown` ACPI, `reboot`, `reset`), `rebuild` from an image (new root password), `change_plan`, `enable_rescue` / `disable_rescue`, `reset_password`, and `change_ipv4` (a paid change needs `confirm_paid: true`, else 409 `ip_change_fee_not_confirmed`). The other server actions have paths of their own.",
+        "description": "Power (`poweron`, `poweroff` hard, `shutdown` ACPI, `reboot`, `reset`), `rebuild` from an image (new root password), `change_plan`, `enable_rescue` / `disable_rescue`, `reset_password`, and `change_ipv4` (a paid change needs `confirm_paid: true`, else 409 `ip_change_fee_not_confirmed`), and `change_storage_tier` (moves the disk to another storage tier in place, running or not; billed at the new tier's price from then on). The other server actions have paths of their own.",
         "operationId": "serverAction",
         "requestBody": {
           "content": {
@@ -10124,6 +10334,60 @@
         }
       ]
     },
+    "/servers/{id}/traffic": {
+      "get": {
+        "description": "The download of the current traffic period against the plan's quota. `data` is null for a server whose plan has no traffic quota (unmetered). There is no network cap: download above the quota is billed per GB.",
+        "operationId": "getServerTraffic",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/ServerTraffic"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK."
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
+          }
+        },
+        "summary": "Get a server's traffic this period",
+        "tags": [
+          "Servers"
+        ]
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/id"
+        }
+      ]
+    },
     "/snapshots": {
       "get": {
         "operationId": "listSnapshots",
@@ -10416,6 +10680,10 @@
             "application/json": {
               "schema": {
                 "properties": {
+                  "accept_storage_risk": {
+                    "description": "Accept the risk of a tier with `risk_ack_required` (one copy of the data).",
+                    "type": "boolean"
+                  },
                   "datacenter": {
                     "description": "Datacenter code, e.g. `ovh`.",
                     "examples": [
@@ -10454,6 +10722,10 @@
                     "maximum": 10240,
                     "minimum": 10,
                     "type": "integer"
+                  },
+                  "storage_tier": {
+                    "description": "Disk tier, a code of the datacenter's `storage_tiers`; the default tier when absent. A datacenter with a single disk tier refuses one (422 `invalid_storage_tier`).",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -10697,14 +10969,15 @@
             "enum": [
               "attach",
               "detach",
-              "resize"
+              "resize",
+              "change_storage_tier"
             ],
             "type": "string"
           }
         }
       ],
       "post": {
-        "description": "`attach` to a server (`server_id`), `detach`, or `resize` (`size_gb`, grow only).",
+        "description": "`attach` to a server (`server_id`), `detach`, `resize` (`size_gb`, grow only), or `change_storage_tier` (`storage_tier`, `accept_storage_risk`).",
         "operationId": "volumeAction",
         "requestBody": {
           "content": {
@@ -10738,9 +11011,25 @@
                     ],
                     "title": "resize",
                     "type": "object"
+                  },
+                  {
+                    "properties": {
+                      "accept_storage_risk": {
+                        "description": "Accept the risk of a tier with `risk_ack_required` (one copy of the data).",
+                        "type": "boolean"
+                      },
+                      "storage_tier": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "storage_tier"
+                    ],
+                    "title": "change_storage_tier",
+                    "type": "object"
                   }
                 ],
-                "description": "`attach` takes `server_id`, `resize` takes `size_gb`; `detach` takes no body."
+                "description": "`attach` takes `server_id`, `resize` takes `size_gb`, `change_storage_tier` takes `storage_tier`; `detach` takes no body."
               }
             }
           },
