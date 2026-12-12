@@ -81,6 +81,99 @@ func (s *CoreService) ListTransactions(ctx context.Context, params *CoreListTran
 	return s.do(ctx, "GET", "/api/v1/balance/transactions", params.values(), nil, false, opts)
 }
 
+// GetBillingInvoice calls GET /billing/invoices/{number}.
+//
+// An invoice's lines, each tied to its service
+func (s *CoreService) GetBillingInvoice(ctx context.Context, number string, opts ...RequestOption) (*Response, error) {
+	return s.do(ctx, "GET", "/api/v1/billing/invoices/"+pathSegment(number), nil, nil, false, opts)
+}
+
+// CoreListBillingTransactionsParams holds the query parameters of CoreService.ListBillingTransactions.
+type CoreListBillingTransactionsParams struct {
+	From     *string
+	To       *string
+	Type     *string
+	Currency *string
+	Page     *int64
+	PerPage  *int64
+}
+
+func (p *CoreListBillingTransactionsParams) values() url.Values {
+	v := url.Values{}
+	if p == nil {
+		return v
+	}
+	if p.From != nil {
+		v.Set("from", queryValue(*p.From))
+	}
+	if p.To != nil {
+		v.Set("to", queryValue(*p.To))
+	}
+	if p.Type != nil {
+		v.Set("type", queryValue(*p.Type))
+	}
+	if p.Currency != nil {
+		v.Set("currency", queryValue(*p.Currency))
+	}
+	if p.Page != nil {
+		v.Set("page", queryValue(*p.Page))
+	}
+	if p.PerPage != nil {
+		v.Set("per_page", queryValue(*p.PerPage))
+	}
+	return v
+}
+
+// ListBillingTransactions calls GET /billing/transactions.
+//
+// Wallet transactions of a period, with what each was for
+func (s *CoreService) ListBillingTransactions(ctx context.Context, params *CoreListBillingTransactionsParams, opts ...RequestOption) (*Response, error) {
+	return s.do(ctx, "GET", "/api/v1/billing/transactions", params.values(), nil, false, opts)
+}
+
+// CoreGetBillingUsageParams holds the query parameters of CoreService.GetBillingUsage.
+type CoreGetBillingUsageParams struct {
+	// Start: a date (a whole Tehran calendar day) or an ISO 8601 instant.
+	From *string
+	// End, inclusive: a date or an ISO 8601 instant. Default: now.
+	To      *string
+	GroupBy *string
+	// Only this service's charges.
+	ServiceID *int64
+	// Currency code.
+	Currency *string
+}
+
+func (p *CoreGetBillingUsageParams) values() url.Values {
+	v := url.Values{}
+	if p == nil {
+		return v
+	}
+	if p.From != nil {
+		v.Set("from", queryValue(*p.From))
+	}
+	if p.To != nil {
+		v.Set("to", queryValue(*p.To))
+	}
+	if p.GroupBy != nil {
+		v.Set("group_by", queryValue(*p.GroupBy))
+	}
+	if p.ServiceID != nil {
+		v.Set("service_id", queryValue(*p.ServiceID))
+	}
+	if p.Currency != nil {
+		v.Set("currency", queryValue(*p.Currency))
+	}
+	return v
+}
+
+// GetBillingUsage calls GET /billing/usage.
+//
+// Spend per service over a period
+func (s *CoreService) GetBillingUsage(ctx context.Context, params *CoreGetBillingUsageParams, opts ...RequestOption) (*Response, error) {
+	return s.do(ctx, "GET", "/api/v1/billing/usage", params.values(), nil, false, opts)
+}
+
 // CoreListFirewallsParams holds the query parameters of CoreService.ListFirewalls.
 type CoreListFirewallsParams struct {
 	Page *int64
