@@ -512,6 +512,35 @@ func (s *CloudService) ListCustomImages(ctx context.Context, params *CloudListCu
 	return s.do(ctx, "GET", "/cloud/v1/images/custom", params.values(), nil, false, opts)
 }
 
+// CloudListIPBlocksParams holds the query parameters of CloudService.ListIPBlocks.
+type CloudListIPBlocksParams struct {
+	// Page to return (1-based). Without `page` and `per_page` the whole list is returned.
+	Page *int64
+	// Items per page (1-100).
+	PerPage *int64
+}
+
+func (p *CloudListIPBlocksParams) values() url.Values {
+	v := url.Values{}
+	if p == nil {
+		return v
+	}
+	if p.Page != nil {
+		v.Set("page", queryValue(*p.Page))
+	}
+	if p.PerPage != nil {
+		v.Set("per_page", queryValue(*p.PerPage))
+	}
+	return v
+}
+
+// ListIPBlocks calls GET /ip-blocks.
+//
+// List the account's own IPv4 blocks
+func (s *CloudService) ListIPBlocks(ctx context.Context, params *CloudListIPBlocksParams, opts ...RequestOption) (*Response, error) {
+	return s.do(ctx, "GET", "/cloud/v1/ip-blocks", params.values(), nil, false, opts)
+}
+
 // CloudListLimitsParams holds the query parameters of CloudService.ListLimits.
 type CloudListLimitsParams struct {
 	// Only this datacenter.
@@ -1273,6 +1302,13 @@ func (s *CloudService) ListServerSnapshots(ctx context.Context, id int64, opts .
 // Get a server's boot disk and rescue state
 func (s *CloudService) GetServerStorage(ctx context.Context, id int64, opts ...RequestOption) (*Response, error) {
 	return s.do(ctx, "GET", "/cloud/v1/servers/"+pathSegment(id)+"/storage", nil, nil, false, opts)
+}
+
+// GetServerTraffic calls GET /servers/{id}/traffic.
+//
+// Get a server's traffic this period
+func (s *CloudService) GetServerTraffic(ctx context.Context, id int64, opts ...RequestOption) (*Response, error) {
+	return s.do(ctx, "GET", "/cloud/v1/servers/"+pathSegment(id)+"/traffic", nil, nil, false, opts)
 }
 
 // CloudListSnapshotsParams holds the query parameters of CloudService.ListSnapshots.
