@@ -488,6 +488,13 @@ func (s *CloudService) ListImages(ctx context.Context, params *CloudListImagesPa
 	return s.do(ctx, "GET", "/cloud/v1/images", params.values(), nil, false, opts)
 }
 
+// ImportImage calls POST /images.
+//
+// Import a custom image
+func (s *CloudService) ImportImage(ctx context.Context, body any, opts ...RequestOption) (*Response, error) {
+	return s.do(ctx, "POST", "/cloud/v1/images", nil, body, false, opts)
+}
+
 // CloudListCustomImagesParams holds the query parameters of CloudService.ListCustomImages.
 type CloudListCustomImagesParams struct {
 	// Only this datacenter.
@@ -510,6 +517,108 @@ func (p *CloudListCustomImagesParams) values() url.Values {
 // List the account's snapshots and backups as catalog images
 func (s *CloudService) ListCustomImages(ctx context.Context, params *CloudListCustomImagesParams, opts ...RequestOption) (*Response, error) {
 	return s.do(ctx, "GET", "/cloud/v1/images/custom", params.values(), nil, false, opts)
+}
+
+// GetCustomImage calls GET /images/{id}.
+//
+// Get a custom image
+func (s *CloudService) GetCustomImage(ctx context.Context, id int64, opts ...RequestOption) (*Response, error) {
+	return s.do(ctx, "GET", "/cloud/v1/images/"+pathSegment(id), nil, nil, false, opts)
+}
+
+// UpdateCustomImage calls PATCH /images/{id}.
+//
+// Update a custom image
+func (s *CloudService) UpdateCustomImage(ctx context.Context, id int64, body any, opts ...RequestOption) (*Response, error) {
+	return s.do(ctx, "PATCH", "/cloud/v1/images/"+pathSegment(id), nil, body, false, opts)
+}
+
+// DeleteCustomImage calls DELETE /images/{id}.
+//
+// Delete a custom image
+func (s *CloudService) DeleteCustomImage(ctx context.Context, id int64, opts ...RequestOption) (*Response, error) {
+	return s.do(ctx, "DELETE", "/cloud/v1/images/"+pathSegment(id), nil, nil, false, opts)
+}
+
+// ExportCustomImage calls POST /images/{id}/actions/export.
+//
+// Sign a link to copy a custom image to another region
+func (s *CloudService) ExportCustomImage(ctx context.Context, id int64, opts ...RequestOption) (*Response, error) {
+	return s.do(ctx, "POST", "/cloud/v1/images/"+pathSegment(id)+"/actions/export", nil, nil, false, opts)
+}
+
+// PushCustomImage calls POST /images/{id}/actions/push.
+//
+// Send a custom image to another region's upload ticket
+func (s *CloudService) PushCustomImage(ctx context.Context, id int64, body any, opts ...RequestOption) (*Response, error) {
+	return s.do(ctx, "POST", "/cloud/v1/images/"+pathSegment(id)+"/actions/push", nil, body, false, opts)
+}
+
+// CreateCustomImageUploadTicket calls POST /images/{id}/actions/upload-ticket.
+//
+// Sign a ticket another region pushes a custom image's file to
+func (s *CloudService) CreateCustomImageUploadTicket(ctx context.Context, id int64, opts ...RequestOption) (*Response, error) {
+	return s.do(ctx, "POST", "/cloud/v1/images/"+pathSegment(id)+"/actions/upload-ticket", nil, nil, false, opts)
+}
+
+// GetCustomImageUpload calls GET /images/{id}/upload.
+//
+// Where a custom image's upload stands
+func (s *CloudService) GetCustomImageUpload(ctx context.Context, id int64, opts ...RequestOption) (*Response, error) {
+	return s.do(ctx, "GET", "/cloud/v1/images/"+pathSegment(id)+"/upload", nil, nil, false, opts)
+}
+
+// CloudUploadCustomImagePieceParams holds the query parameters of CloudService.UploadCustomImagePiece.
+type CloudUploadCustomImagePieceParams struct {
+	// The piece's first byte in the file.
+	Offset *int64
+}
+
+func (p *CloudUploadCustomImagePieceParams) values() url.Values {
+	v := url.Values{}
+	if p == nil {
+		return v
+	}
+	if p.Offset != nil {
+		v.Set("offset", queryValue(*p.Offset))
+	}
+	return v
+}
+
+// UploadCustomImagePiece calls PUT /images/{id}/upload.
+//
+// Send a piece of a custom image's file
+func (s *CloudService) UploadCustomImagePiece(ctx context.Context, id int64, body any, params *CloudUploadCustomImagePieceParams, opts ...RequestOption) (*Response, error) {
+	return s.do(ctx, "PUT", "/cloud/v1/images/"+pathSegment(id)+"/upload", params.values(), body, false, opts)
+}
+
+// CloudListIPBlocksParams holds the query parameters of CloudService.ListIPBlocks.
+type CloudListIPBlocksParams struct {
+	// Page to return (1-based). Without `page` and `per_page` the whole list is returned.
+	Page *int64
+	// Items per page (1-100).
+	PerPage *int64
+}
+
+func (p *CloudListIPBlocksParams) values() url.Values {
+	v := url.Values{}
+	if p == nil {
+		return v
+	}
+	if p.Page != nil {
+		v.Set("page", queryValue(*p.Page))
+	}
+	if p.PerPage != nil {
+		v.Set("per_page", queryValue(*p.PerPage))
+	}
+	return v
+}
+
+// ListIPBlocks calls GET /ip-blocks.
+//
+// List the account's own IPv4 blocks
+func (s *CloudService) ListIPBlocks(ctx context.Context, params *CloudListIPBlocksParams, opts ...RequestOption) (*Response, error) {
+	return s.do(ctx, "GET", "/cloud/v1/ip-blocks", params.values(), nil, false, opts)
 }
 
 // CloudListLimitsParams holds the query parameters of CloudService.ListLimits.
@@ -982,6 +1091,44 @@ func (s *CloudService) ChangePrimaryIPDNSPTR(ctx context.Context, id int64, body
 	return s.do(ctx, "POST", "/cloud/v1/primary-ips/"+pathSegment(id)+"/actions/change_dns_ptr", nil, body, false, opts)
 }
 
+// DownloadImageExport calls GET /public/image-exports/{token}.
+//
+// Download a custom image by its export link
+func (s *CloudService) DownloadImageExport(ctx context.Context, token string, opts ...RequestOption) (*Response, error) {
+	return s.do(ctx, "GET", "/cloud/v1/public/image-exports/"+pathSegment(token), nil, nil, false, opts)
+}
+
+// GetImageUploadByTicket calls GET /public/image-uploads/{token}.
+//
+// Where an upload stands, by its ticket
+func (s *CloudService) GetImageUploadByTicket(ctx context.Context, token string, opts ...RequestOption) (*Response, error) {
+	return s.do(ctx, "GET", "/cloud/v1/public/image-uploads/"+pathSegment(token), nil, nil, false, opts)
+}
+
+// CloudUploadImagePieceByTicketParams holds the query parameters of CloudService.UploadImagePieceByTicket.
+type CloudUploadImagePieceByTicketParams struct {
+	// The piece's first byte in the file.
+	Offset *int64
+}
+
+func (p *CloudUploadImagePieceByTicketParams) values() url.Values {
+	v := url.Values{}
+	if p == nil {
+		return v
+	}
+	if p.Offset != nil {
+		v.Set("offset", queryValue(*p.Offset))
+	}
+	return v
+}
+
+// UploadImagePieceByTicket calls PUT /public/image-uploads/{token}.
+//
+// Send a piece of a custom image's file, by its ticket
+func (s *CloudService) UploadImagePieceByTicket(ctx context.Context, token string, body any, params *CloudUploadImagePieceByTicketParams, opts ...RequestOption) (*Response, error) {
+	return s.do(ctx, "PUT", "/cloud/v1/public/image-uploads/"+pathSegment(token), params.values(), body, false, opts)
+}
+
 // GetPublicPricing calls GET /public/pricing.
 //
 // Public price list
@@ -1208,6 +1355,13 @@ func (s *CloudService) ListServerEvents(ctx context.Context, id int64, params *C
 	return s.do(ctx, "GET", "/cloud/v1/servers/"+pathSegment(id)+"/events", params.values(), nil, false, opts)
 }
 
+// GetServerGuestIPConfig calls GET /servers/{id}/guest-ip-config.
+//
+// Get the guest configuration of a server's own-block addresses
+func (s *CloudService) GetServerGuestIPConfig(ctx context.Context, id int64, opts ...RequestOption) (*Response, error) {
+	return s.do(ctx, "GET", "/cloud/v1/servers/"+pathSegment(id)+"/guest-ip-config", nil, nil, false, opts)
+}
+
 // ListServerIPChanges calls GET /servers/{id}/ip-changes.
 //
 // List a server's IPv4 changes
@@ -1273,6 +1427,13 @@ func (s *CloudService) ListServerSnapshots(ctx context.Context, id int64, opts .
 // Get a server's boot disk and rescue state
 func (s *CloudService) GetServerStorage(ctx context.Context, id int64, opts ...RequestOption) (*Response, error) {
 	return s.do(ctx, "GET", "/cloud/v1/servers/"+pathSegment(id)+"/storage", nil, nil, false, opts)
+}
+
+// GetServerTraffic calls GET /servers/{id}/traffic.
+//
+// Get a server's traffic this period
+func (s *CloudService) GetServerTraffic(ctx context.Context, id int64, opts ...RequestOption) (*Response, error) {
+	return s.do(ctx, "GET", "/cloud/v1/servers/"+pathSegment(id)+"/traffic", nil, nil, false, opts)
 }
 
 // CloudListSnapshotsParams holds the query parameters of CloudService.ListSnapshots.
