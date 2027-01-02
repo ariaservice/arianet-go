@@ -1,6 +1,106 @@
 {
   "components": {
     "schemas": {
+      "Application": {
+        "properties": {
+          "brand_name": {
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "review_reason": {
+            "nullable": true,
+            "type": "string"
+          },
+          "reviewed_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "sample_message": {
+            "nullable": true,
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "approved",
+              "rejected"
+            ],
+            "type": "string"
+          },
+          "use_cases": {
+            "items": {
+              "enum": [
+                "otp",
+                "transactional",
+                "alerts"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "website": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ApplicationInput": {
+        "properties": {
+          "accept_terms": {
+            "description": "service messages only, never advertising",
+            "type": "boolean"
+          },
+          "brand_name": {
+            "maxLength": 191,
+            "type": "string"
+          },
+          "description": {
+            "description": "what you send, to whom, and why they expect it",
+            "maxLength": 2000,
+            "minLength": 20,
+            "type": "string"
+          },
+          "sample_message": {
+            "maxLength": 500,
+            "type": "string"
+          },
+          "use_cases": {
+            "items": {
+              "enum": [
+                "otp",
+                "transactional",
+                "alerts"
+              ],
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "website": {
+            "maxLength": 255,
+            "type": "string"
+          }
+        },
+        "required": [
+          "brand_name",
+          "use_cases",
+          "description",
+          "accept_terms"
+        ],
+        "type": "object"
+      },
       "Batch": {
         "properties": {
           "body": {
@@ -104,10 +204,15 @@
       "Error": {
         "properties": {
           "code": {
-            "description": "insufficient_balance (402), identity_needed (403), forbidden (403), account_suspended (403), validation_failed (422), not_found (404), rate_limited (429)",
+            "description": "insufficient_balance (402), identity_needed (403), forbidden (403), account_suspended (403), validation_failed (422), not_found (404), rate_limited (429), opt_out_footer_missing (422), outside_advertising_hours (422, with next_window_at), advertising_line_unavailable (503)",
             "type": "string"
           },
           "message": {
+            "type": "string"
+          },
+          "next_window_at": {
+            "description": "outside_advertising_hours: when the next advertising window opens",
+            "format": "date-time",
             "type": "string"
           }
         },
@@ -141,6 +246,28 @@
       },
       "Line": {
         "properties": {
+          "advertising": {
+            "description": "set on an advertising line: the rules its adverts follow",
+            "nullable": true,
+            "properties": {
+              "opt_out_footer": {
+                "type": "string"
+              },
+              "timezone": {
+                "example": "Asia/Tehran",
+                "type": "string"
+              },
+              "window_end": {
+                "example": "20:00",
+                "type": "string"
+              },
+              "window_start": {
+                "example": "09:00",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
           "can_receive_inbound": {
             "type": "boolean"
           },
@@ -168,11 +295,72 @@
           "type": {
             "enum": [
               "dedicated",
-              "shared"
+              "shared",
+              "advertising"
             ],
             "type": "string"
           }
         },
+        "type": "object"
+      },
+      "LookupAccepted": {
+        "properties": {
+          "batch_id": {
+            "type": "string"
+          },
+          "cost_rial": {
+            "type": "integer"
+          },
+          "message_id": {
+            "type": "integer"
+          },
+          "receptor": {
+            "type": "string"
+          },
+          "sender": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "LookupRequest": {
+        "properties": {
+          "client_reference": {
+            "type": "string"
+          },
+          "from": {
+            "description": "sender line number or id; the account's default line when absent",
+            "type": "string"
+          },
+          "receptor": {
+            "description": "recipient mobile (required with an API token; from a panel session only your own mobile, the default)",
+            "type": "string"
+          },
+          "template": {
+            "description": "an approved template's id or name",
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "tokens": {
+            "additionalProperties": {
+              "maxLength": 40,
+              "type": "string"
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "template"
+        ],
         "type": "object"
       },
       "Message": {
@@ -360,6 +548,27 @@
       },
       "Prices": {
         "properties": {
+          "advertising": {
+            "description": "advert prices on an advertising line, per SMS part; only for an account one is granted to. A text with any Persian letter (the «لغو۱۱» footer included) is Unicode and uses unit_rial",
+            "nullable": true,
+            "properties": {
+              "billing_unit": {
+                "enum": [
+                  "part"
+                ],
+                "type": "string"
+              },
+              "unit_rial": {
+                "description": "per Persian (Unicode) part",
+                "type": "integer"
+              },
+              "unit_rial_en": {
+                "description": "per English (GSM) part",
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          },
           "billing_unit": {
             "description": "What unit_rial is charged per: one message (default, SMS_BILLING_QUANTITY=messages) or one SMS part",
             "enum": [
@@ -448,6 +657,7 @@
       "SendRequest": {
         "properties": {
           "body": {
+            "description": "advertising lines only: the advert text. Must carry the opt-out footer «لغو۱۱» (422 opt_out_footer_missing); sent only inside the daily window, 09:00-20:00 Tehran time (422 outside_advertising_hours with next_window_at; a scheduled_at must fall inside it)",
             "maxLength": 2000,
             "type": "string"
           },
@@ -456,7 +666,7 @@
             "type": "string"
           },
           "from": {
-            "description": "sender line id",
+            "description": "sender line id or number",
             "type": "integer"
           },
           "recipients": {
@@ -471,7 +681,23 @@
             "type": "string"
           },
           "template_id": {
-            "type": "integer"
+            "description": "an approved template's id or name; required on service lines (free text is not accepted there). On an advertising line, optional: the account's own template",
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "tokens": {
+            "additionalProperties": {
+              "maxLength": 40,
+              "type": "string"
+            },
+            "description": "a value for every {placeholder} of the template: one line, at most 40 characters, no link, domain or phone number",
+            "type": "object"
           }
         },
         "required": [
@@ -525,6 +751,13 @@
           "body": {
             "type": "string"
           },
+          "category": {
+            "enum": [
+              "otp",
+              "transactional"
+            ],
+            "type": "string"
+          },
           "created_at": {
             "format": "date-time",
             "nullable": true,
@@ -535,6 +768,30 @@
           },
           "name": {
             "type": "string"
+          },
+          "placeholders": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "review_reason": {
+            "nullable": true,
+            "type": "string"
+          },
+          "reviewed_at": {
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "status": {
+            "description": "only an approved template can be sent; a changed body is reviewed again",
+            "enum": [
+              "pending",
+              "approved",
+              "rejected"
+            ],
+            "type": "string"
           }
         },
         "type": "object"
@@ -542,6 +799,16 @@
       "TemplateInput": {
         "properties": {
           "body": {
+            "description": "service text with {placeholders} (lower-case letters, digits, _); advertising is rejected",
+            "maxLength": 1000,
+            "type": "string"
+          },
+          "category": {
+            "default": "transactional",
+            "enum": [
+              "otp",
+              "transactional"
+            ],
             "type": "string"
           },
           "name": {
@@ -694,6 +961,107 @@
   },
   "openapi": "3.0.3",
   "paths": {
+    "/application": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "account_status": {
+                          "type": "string"
+                        },
+                        "application": {
+                          "$ref": "#/components/schemas/Application"
+                        },
+                        "required": {
+                          "type": "boolean"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "{account_status, required, application}"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error {code, message}"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "The activation request and whether one is needed",
+        "tags": [
+          "account"
+        ],
+        "x-iam-action": "sms:messages:read"
+      },
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApplicationInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Application"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Submitted"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error {code, message}"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Submit the activation request (reviewed before the account can send)",
+        "tags": [
+          "account"
+        ],
+        "x-iam-action": "sms:account:apply"
+      }
+    },
     "/batches": {
       "get": {
         "parameters": [
@@ -1297,7 +1665,7 @@
             "session": []
           }
         ],
-        "summary": "Send a message to one or more recipients (or schedule it)",
+        "summary": "Send an approved template to up to 100 recipients (only for accounts staff opened for direct sending; otherwise 403 direct_send_disabled - use /verify/lookup). From an advertising line granted to the account: an advert as free text (body), with «لغو۱۱», 09:00-20:00 Tehran time",
         "tags": [
           "messages"
         ],
@@ -1661,6 +2029,64 @@
         "x-iam-action": "sms:templates:write"
       }
     },
+    "/templates/ready": {
+      "get": {
+        "description": "Service texts written and approved by Arianet, sent by any account by their code (e.g. ready.otp) with POST /verify/lookup; no review of their own. Each message is charged like any other.",
+        "operationId": "listReadyTemplates",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "properties": {
+                          "body": {
+                            "type": "string"
+                          },
+                          "category": {
+                            "enum": [
+                              "otp",
+                              "transactional"
+                            ],
+                            "type": "string"
+                          },
+                          "code": {
+                            "example": "ready.otp",
+                            "type": "string"
+                          },
+                          "placeholders": {
+                            "items": {
+                              "type": "string"
+                            },
+                            "type": "array"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "title_en": {
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The catalog"
+          }
+        },
+        "summary": "Arianet's ready templates",
+        "tags": [
+          "templates"
+        ]
+      }
+    },
     "/templates/{template}": {
       "delete": {
         "parameters": [
@@ -1806,6 +2232,52 @@
           "templates"
         ],
         "x-iam-action": "sms:templates:write"
+      }
+    },
+    "/verify/lookup": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LookupRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LookupAccepted"
+                }
+              }
+            },
+            "description": "Accepted"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error {code, message}"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Send an approved template to one recipient (verification codes, notices)",
+        "tags": [
+          "messages"
+        ],
+        "x-iam-action": "sms:messages:send"
       }
     },
     "/webhook": {
